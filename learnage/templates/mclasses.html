@@ -1,0 +1,50 @@
+{% load static %}
+{% include "include/hlink.html" %}
+{% include "include/header.html" %}
+
+<div class="container-xxl py-5 page-header position-relative mb-5">
+    <div class="container py-5">
+        <h1 class="display-2 text-white animated slideInDown mb-4">Classes</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href=" {% url "base" %} ">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url "main_classes" %}">Classes</a></li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h1 class="mb-3">School Classes</h1>
+            <p>Eirmod sed ipsum dolor sit rebum labore magna erat. Tempor ut dolore lorem kasd vero ipsum sit eirmod sit. Ipsum diam justo sed rebum vero dolor duo.</p>
+        </div>
+
+        <!-- Dynamic Cards -->
+        <div class="row">
+            {% for main_class in main_classes %}
+        
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="classes-item">
+                    <!-- SubClass Image -->
+                    <div class="bg-light rounded-circle w-75  h-50 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="{{ main_class.main_image.url }}" alt="{{ main_class.name }}">
+                    </div>
+                    <!-- SubClass Content -->
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <a class="d-block text-center h3 mt-3 mb-4" href="{% url 'sub_classes' main_class.id %}">{{ main_class.name }}</a>
+                        <p class="text-center">{{ main_class.description }}</p>
+                        <div class="text-center mt-3">
+                            <a href="{% url 'sub_classes' main_class.id %}" class="btn btn-primary">Explore Classes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% include "include/fotter.html" %}
+{% include "include/flink.html" %}

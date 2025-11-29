@@ -1,0 +1,34 @@
+
+   
+    /* Card Styles */
+    .card {
+        background-color: white;
+        width: 24rem; /* Equal to 96 in Tailwind */
+        border-radius: 0.5rem; /* Rounded corners */
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06); /* Shadow */
+        overflow: hidden;
+    }
+
+    /* Image Styles */
+    .card img {
+        width: 100%;
+        height: 12rem; /* Equal to h-48 in Tailwind */
+        object-fit: cover; /* Ensures the image covers the area without distortion */
+    }
+
+    /* Content Styles */
+    .card-body {
+        text-align: center;
+        padding: 1.5rem; /* Equal to p-6 in Tailwind */
+    }
+
+    .card-body h1 {
+        font-size: 1.25rem; /* Equal to text-xl in Tailwind */
+        font-weight: bold;
+        margin-bottom: 1rem; /* Equal to mb-4 in Tailwind */
+    }
+
+   
+    
+   
+    

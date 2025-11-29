@@ -1,0 +1,9 @@
+Django
+asgiref
+mysql-connector
+mysql
+mysqlclient
+pillow
+pip
+sqlparse
+tzdata

@@ -1,0 +1,104 @@
+
+{% load static %}
+
+{% include "include/hlink.html" %}
+{% include "include/header.html" %}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="bg-light rounded">
+            <div class="row g-0">
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="h-100 d-flex flex-column justify-content-center p-5">
+                        <h1 class="mb-4">Make Appointment</h1>
+                        <form id="appointmentForm" method="post">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control border-0" name="name" id="name" placeholder="Name" required>
+                                        <label for="name">Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control border-0" name="fathername" id="fatherName" placeholder="Father Name" required>
+                                        <label for="fatherName">Father Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control border-0" name="gmail" id="gmail" placeholder="G-mail" required>
+                                        <label for="gmail">G-mail</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control border-0" name="phoneNumber" id="phoneNumber" placeholder="Phone Number" required>
+                                        <label for="phoneNumber">Phone Number</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control border-0" name="qualification" id="qualification" placeholder="Qualification" required>
+                                        <label for="qualification">Qualification</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control border-0" placeholder="Leave a message here" name="message" id="message" style="height: 100px"></textarea>
+                                        <label for="message">Why do you want to join Redback Learnage?</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="termsCheckbox">
+                                        <label class="form-check-label" for="termsCheckbox">
+                                            I agree to the <a href="#" id="termsLink">terms and conditions</a>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-primary w-100 py-3" type="submit" id="submitButton" disabled>Submit</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Initially Visible Image -->
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s" style="min-height: 400px;" id="imageContainer">
+                    <div class="position-relative h-100">
+                        <img class="position-absolute w-100 h-100 rounded" src="{% static 'img/appointment.jpg' %}" style="object-fit: cover;">
+                    </div>
+                </div>
+
+                <!-- Terms and Conditions Container (Initially Hidden) -->
+                <div class="col-lg-6 wow fadeIn" id="termsContainer" style="display: none;">
+                    <div class="text-start" style="height: 100%; padding: 20px;">
+                        <img src="{% static "img/redback.png" %}" alt="Terms Icon" style="max-width: 150px; margin-bottom: 20px;">
+                        <div class="modal-body" style="max-height: 400px; overflow-y: auto;">
+                            <!-- Terms and Conditions Content -->
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque efficitur diam at mauris pharetra, nec dictum sapien mollis. Cras ut magna sit amet tortor hendrerit suscipit. Nulla facilisi. Duis mollis est ac magna tincidunt, ac tincidunt dolor elementum. Donec vitae nisi at turpis euismod suscipit. Proin et orci vitae felis eleifend iaculis. Integer vel malesuada nisl. Vivamus id ligula vel turpis euismod auctor ac sit amet urna. Suspendisse potenti. Cras sodales risus ac ex cursus feugiat. Proin ut quam id ante sollicitudin laoreet. Sed at diam in orci placerat euismod.
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque efficitur diam at mauris pharetra, nec dictum sapien mollis. Cras ut magna sit amet tortor hendrerit suscipit. Nulla facilisi. Duis mollis est ac magna tincidunt, ac tincidunt dolor elementum. Donec vitae nisi at turpis euismod suscipit. Proin et orci vitae felis eleifend iaculis. Integer vel malesuada nisl. Vivamus id ligula vel turpis euismod auctor ac sit amet urna. Suspendisse potenti. Cras sodales risus ac ex cursus feugiat. Proin ut quam id ante sollicitudin laoreet. Sed at diam in orci placerat euismod.
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque efficitur diam at mauris pharetra, nec dictum sapien mollis. Cras ut magna sit amet tortor hendrerit suscipit. Nulla facilisi. Duis mollis est ac magna tincidunt, ac tincidunt dolor elementum. Donec vitae nisi at turpis euismod suscipit. Proin et orci vitae felis eleifend iaculis. Integer vel malesuada nisl. Vivamus id ligula vel turpis euismod auctor ac sit amet urna. Suspendisse potenti. Cras sodales risus ac ex cursus feugiat. Proin ut quam id ante sollicitudin laoreet. Sed at diam in orci placerat euismod.
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque efficitur diam at mauris pharetra, nec dictum sapien mollis. Cras ut magna sit amet tortor hendrerit suscipit. Nulla facilisi. Duis mollis est ac magna tincidunt, ac tincidunt dolor elementum. Donec vitae nisi at turpis euismod suscipit. Proin et orci vitae felis eleifend iaculis. Integer vel malesuada nisl. Vivamus id ligula vel turpis euismod auctor ac sit amet urna. Suspendisse potenti. Cras sodales risus ac ex cursus feugiat. Proin ut quam id ante sollicitudin laoreet. Sed at diam in orci placerat euismod.
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque efficitur diam at mauris pharetra, nec dictum sapien mollis. Cras ut magna sit amet tortor hendrerit suscipit. Nulla facilisi. Duis mollis est ac magna tincidunt, ac tincidunt dolor elementum. Donec vitae nisi at turpis euismod suscipit. Proin et orci vitae felis eleifend iaculis. Integer vel malesuada nisl. Vivamus id ligula vel turpis euismod auctor ac sit amet urna. Suspendisse potenti. Cras sodales risus ac ex cursus feugiat. Proin ut quam id ante sollicitudin laoreet. Sed at diam in orci placerat euismod.
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque efficitur diam at mauris pharetra, nec dictum sapien mollis. Cras ut magna sit amet tortor hendrerit suscipit. Nulla facilisi. Duis mollis est ac magna tincidunt, ac tincidunt dolor elementum. Donec vitae nisi at turpis euismod suscipit. Proin et orci vitae felis eleifend iaculis. Integer vel malesuada nisl. Vivamus id ligula vel turpis euismod auctor ac sit amet urna. Suspendisse potenti. Cras sodales risus ac ex cursus feugiat. Proin ut quam id ante sollicitudin laoreet. Sed at diam in orci placerat euismod.
+                            </p>
+                            <!-- Additional content here for Terms & Conditions -->
+                        </div>
+                        <button class="btn btn-primary" id="acceptTerms">OK</button>
+                        <button class="btn btn-secondary" id="cancelTerms">Cancel</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% include "include/fotter.html" %}
+{% include "include/flink.html" %}

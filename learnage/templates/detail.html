@@ -1,0 +1,83 @@
+
+{% load static %}
+
+{% include "include/hlink.html" %}
+{% include "include/header.html" %}
+
+   <!-- Page Header End -->
+   <div class="container-xxl py-5 page-header position-relative mb-5">
+    <div class="container py-5">
+        <h1 class="display-2 text-white animated slideInDown mb-4">Coruses details</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Contact Us</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+    
+            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h1 class="mb-3">School Classes</h1>
+                <p>Eirmod sed ipsum dolor sit rebum labore magna erat. Tempor ut dolore lorem kasd vero ipsum sit eirmod sit. Ipsum diam justo sed rebum vero dolor duo.</p>
+            </div>
+
+<body class="bg" style="background-color:#FFF5F3;">
+    <div class="container py-4">
+        <div class="container mt-5">
+            <!-- Combined Heading, Teacher Info, Date & Certification -->
+            <div class="p-4 mb-4 text-center">
+              <h1 class="text-primary mb-3">{{ subclass.title }}</h1>
+              <div class="d-flex justify-content-center align-items-center mb-2">
+                <img src="{{ subclass.teacher_image.url }}" alt="{{ subclass.teacher_name }}" class="rounded-circle" style="width: 50px; height: 50px; object-fit: cover;">
+                <h5 class="mb-0 ml-3 ms-3">{{ subclass.teacher_name }}</h5>
+              </div>
+              <div class="d-flex justify-content-center">
+                <span class="mr-4 ms-2  me-3">
+                  <i class="far fa-calendar-alt me-2"></i>{{ subclass.created_at | date:"F j, Y" }}
+                </span>
+                <span>
+                  <i class="fas fa-certificate me-2"></i>Certified Course
+                </span>
+              </div>
+              
+        
+            <!-- Course Image -->
+            <div class="p-4 text-center mb-4">
+              <img src="{{ subclass.image.url }}" alt="{{ subclass.title }}" class="img-fluid">
+            </div>
+        
+            <!-- Paragraph and Related Posts -->
+            <div class="row">
+              <!-- Paragraph Section (70%) -->
+              <div class="col-md-7 p-4">
+                <h5>Description</h5>
+                <p>
+                  {{ subclass.description }}
+                </p>
+              </div>
+        
+              <!-- Related Classes Section (30%) -->
+              <div class="col-md-5 p-4">
+                <h5>Related Classes</h5>
+                <ul class="list-group">
+                  {% for related_subclass in related_subclasses %}
+                  <a href="{% url 'detail' related_subclass.id %}" class="list-group-item list-group-item-action bg-light border-0 rounded hover-primary mb-2">
+                    {{ related_subclass.title }}
+                </a>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Quick Inquiry Form and Contact Details -->
+        {% include "form_template.html" %}
+    </div>
+</body>
+
+{% include "include/fotter.html" %}
+{% include "include/flink.html" %}
